@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Painel de Estudos | CONTER & SEDES · 30 dias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fcf9f2;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1e3525;
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .main-container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 251, 245, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem 2.5rem 2rem 2rem;
+      box-shadow: 0 20px 40px rgba(30, 53, 37, 0.08);
+      padding: 0 0 2rem 0;
+      overflow: hidden;
+    }
+
+    .premium-header {
+      background-color: #234736;
+      position: relative;
+      padding: 4rem 2rem;
+      text-align: center;
+      color: #fcf9f2;
+      overflow: hidden;
+      border-radius: 2rem 2rem 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 340px;
+      box-shadow: inset 0 -8px 20px rgba(0,0,0,0.15);
+    }
+
+    .corner-svg {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      opacity: 0.95;
+      pointer-events: none;
+    }
+    .corner-svg svg { width: 100%; height: 100%; }
+    .top-left { top: -20px; left: -20px; transform: scale(1); }
+    .top-right { top: -20px; right: -20px; transform: scaleX(-1); }
+    .bottom-left { bottom: -20px; left: -20px; transform: scaleY(-1); }
+    .bottom-right { bottom: -20px; right: -20px; transform: scale(-1, -1); }
+
+    .header-content {
+      position: relative;
+      z-index: 3;
+      max-width: 80%;
+    }
+    .cursive-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 5.2rem;
+      font-weight: 400;
+      color: #f4b0be;
+      line-height: 1.1;
+      margin-bottom: 0.2rem;
+    }
+    .serif-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: 0.1rem;
+      text-transform: uppercase;
+      color: #f4b0be;
+      margin: 0.2rem 0 1.2rem;
+      display: inline-block;
+    }
+    .sans-desc {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.35rem;
+      text-transform: uppercase;
+      color: #fef9f3;
+      font-weight: 400;
+      margin-top: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .countdown-row {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin: -1rem 1.5rem 1.2rem 1.5rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .countdown-card {
+      background: #fffdf9;
+      border-radius: 2.5rem;
+      padding: 1.3rem 2.2rem;
+      text-align: center;
+      box-shadow: 0 18px 35px rgba(30, 53, 37, 0.08);
+      border: 1px solid #e7d9c6;
+      min-width: 200px;
+    }
+
+    .countdown-card.conter { border-left: 5px solid #4a6352; }
+    .countdown-card.sedes { border-left: 5px solid #d17b8f; }
+
+    .countdown-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #5e6b5a;
+      margin-bottom: 0.4rem;
+    }
+    .countdown-date { font-size: 0.8rem; color: #7e8c7a; margin-bottom: 0.6rem; }
+    .countdown-number {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #1e3525;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+    .countdown-unit { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: #9a8b7a; }
+    .countdown-phrase { font-size: 0.8rem; color: #8a9a7e; margin-top: 0.3rem; font-style: italic; }
+
+    .dashboard-stats {
+      margin: 0 1.5rem 1.5rem 1.5rem;
+      padding: 1.2rem 2rem;
+      border-radius: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+      border: 1px solid #ede3d3;
+      position: relative;
+      z-index: 4;
+      background: #fffdf9;
+    }
+    .xp-level-box { display: flex; align-items: center; gap: 1rem; font-weight: 600; }
+    .level-badge {
+      background: #1e3525;
+      color: #f3b5c4;
+      border-radius: 2rem;
+      padding: 0.4rem 1.2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+    }
+    .progress-area { flex: 2; margin: 0 1.5rem; }
+    .progress-text { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .progress-bar-bg { background: #e7dbcb; height: 10px; border-radius: 20px; width: 100%; overflow: hidden; }
+    .progress-fill { width: 0%; height: 100%; background: #1e3525; border-radius: 20px; transition: width 0.3s ease; }
+    .counter-badge { background: #f3b5c4; color: #1e3525; padding: 0.4rem 1.2rem; border-radius: 2rem; font-weight: 700; font-size: 0.9rem; }
+
+    .week-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin: 1.2rem 1.8rem 2rem; }
+    .week-btn {
+      background: #fcf9f2;
+      border: 1.5px solid #cbb9a7;
+      color: #1e3525;
+      padding: 0.6rem 1.5rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .week-btn:hover { background: #f0e8d8; }
+    .week-btn.active { background: #1e3525; color: #fcf9f2; border-color: #1e3525; box-shadow: 0 5px 12px rgba(30,53,37,0.3); }
+
+    .days-container { padding: 0 1.8rem 1rem; }
+    .day-accordion { background: #ffffff; border: 1px solid #e9dfd1; border-radius: 2rem; margin-bottom: 1.2rem; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+    .day-header {
+      background: #fefaf5;
+      padding: 1.2rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #1e3525;
+      border-bottom: 1px solid #f3e9dd;
+      user-select: none;
+    }
+    .day-header:hover { background: #f9f2e7; }
+    .day-title { display: flex; align-items: center; gap: 0.8rem; }
+    .day-number { background: #1e3525; color: white; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .arrow-icon { font-size: 1.4rem; transition: transform 0.3s; }
+    .day-accordion.open > .day-header .arrow-icon { transform: rotate(180deg); }
+    .day-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; background: #fffdf9; }
+    .day-accordion.open > .day-content { max-height: 3000px; }
+    
+    .materia-list { padding: 1.2rem 1.8rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    
+    .materia-wrapper { border: 1px solid #f0e6d8; border-radius: 1rem; background: #ffffff; overflow: hidden; }
+    .materia-trigger {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .materia-trigger:hover { background: #fffbf5; }
+    
+    .materia-info { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; flex: 1; }
+    .tag { font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.8rem; border-radius: 2rem; letter-spacing: 0.5px; text-transform: uppercase; }
+    .tag-ambos { background: #1e3525; color: #f3b5c4; }
+    .tag-sedes { background: #d17b8f; color: #fff; }
+    .tag-conter { background: #4a6352; color: #fcf9f2; }
+    .materia-nome { font-weight: 600; color: #1e3525; }
+    
+    .materia-dropdown { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #faf8f4; border-top: 0px solid #f0e6d8; }
+    .materia-wrapper.materia-open .materia-dropdown { max-height: 1000px; border-top-width: 1px; }
+    .materia-wrapper.materia-open .materia-arrow { transform: rotate(180deg); }
+    
+    .subtopicos-container { padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .subtopico-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px dashed #ede5da; }
+    .subtopico-item:last-child { border-bottom: none; }
+    .subtopico-texto { font-size: 0.9rem; color: #3a4d3f; line-height: 1.4; }
+    
+    .actions { display: flex; align-items: center; gap: 1rem; }
+    .checkbox-materia { width: 19px; height: 19px; accent-color: #1e3525; cursor: pointer; margin-top: 2px; }
+    
+    .pomodoro-mini { display: flex; align-items: center; gap: 0.3rem; background: #f3ede5; padding: 0.2rem 0.8rem; border-radius: 2rem; font-size: 0.75rem; }
+    .timer-display { font-weight: 700; font-family: monospace; min-width: 40px; }
+    .pomodoro-btn { background: none; border: none; cursor: pointer; font-size: 1rem; padding: 0 0.2rem; }
+    .pomodoro-btn:hover { opacity: 0.7; }
+
+    @media (max-width: 600px) {
+      body { padding: 0.5rem; }
+      .cursive-title { font-size: 3.2rem; }
+      .serif-sub { font-size: 1.8rem; }
+      .dashboard-stats { flex-direction: column; gap: 1rem; }
+      .countdown-row { gap: 1rem; }
+      .corner-svg { width: 140px; height: 140px; }
+      .premium-header { min-height: 260px; padding: 2.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-container">
+  
+  <header class="premium-header">
+    <div class="corner-svg top-left">
+      <svg viewBox="0 0 200 200">
+        <path d="M10,40 Q40,10 90,30 Q60,70 20,80 Z" fill="#f4b0be"/>
+        <path d="M5,100 C20,60 80,40 140,20 C100,70 60,110 5,100 Z" fill="#f4b0be" opacity="0.85"/>
+        <path d="M120,15 C150,40 170,90 190,130 C140,110 110,70 120,15 Z" fill="#f4b0be" opacity="0.75"/>
+      </svg>
+    </div>
+    <div class="corner-svg top-right"><svg viewBox="0 0 200 200"><path d="M10,40 Q40,10 90,30 Q60,70 20,80 Z" fill="#f4b0be"/><path d="M5,100 C20,60 80,40 140,20 C100,70 60,110 5,100 Z" fill="#f4b0be" opacity="0.85"/><path d="M120,15 C150,40 170,90 190,130 C140,110 110,70 120,15 Z" fill="#f4b0be" opacity="0.75"/></svg></div>
+    <div class="corner-svg bottom-left"><svg viewBox="0 0 200 200"><path d="M10,40 Q40,10 90,30 Q60,70 20,80 Z" fill="#f4b0be"/><path d="M5,100 C20,60 80,40 140,20 C100,70 60,110 5,100 Z" fill="#f4b0be" opacity="0.85"/><path d="M120,15 C150,40 170,90 190,130 C140,110 110,70 120,15 Z" fill="#f4b0be" opacity="0.75"/></svg></div>
+    <div class="corner-svg bottom-right"><svg viewBox="0 0 200 200"><path d="M10,40 Q40,10 90,30 Q60,70 20,80 Z" fill="#f4b0be"/><path d="M5,100 C20,60 80,40 140,20 C100,70 60,110 5,100 Z" fill="#f4b0be" opacity="0.85"/><path d="M120,15 C150,40 170,90 190,130 C140,110 110,70 120,15 Z" fill="#f4b0be" opacity="0.75"/></svg></div>
+    <div class="header-content">
+      <h1 class="cursive-title">Cronograma de 30 dias</h1>
+      <div class="serif-sub">(CONTER E SEDES)</div>
+      <p class="sans-desc">Painel de estudos inteligente e detalhado</p>
+    </div>
+  </header>
+
+  <div class="countdown-row" id="countdownRow">
+    <div class="countdown-card conter">
+      <div class="countdown-label">CONTER</div>
+      <div class="countdown-date">16 de agosto de 2026</div>
+      <div class="countdown-number" id="conterDays">--</div>
+      <div class="countdown-unit">dias</div>
+      <div class="countdown-phrase" id="conterPhrase"></div>
+    </div>
+    <div class="countdown-card sedes">
+      <div class="countdown-label">SEDES/DF</div>
+      <div class="countdown-date">6 de setembro de 2026</div>
+      <div class="countdown-number" id="sedesDays">--</div>
+      <div class="countdown-unit">dias</div>
+      <div class="countdown-phrase" id="sedesPhrase"></div>
+    </div>
+  </div>
+
+  <div class="dashboard-stats">
+    <div class="xp-level-box">
+      <span class="level-badge" id="levelDisplay">Nível 1</span>
+      <span id="xpDisplay">0 XP</span>
+    </div>
+    <div class="progress-area">
+      <div class="progress-text"><span>Progresso dos Subtópicos</span><span id="percentDisplay">0%</span></div>
+      <div class="progress-bar-bg"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div class="counter-badge" id="topicCounter">Subtópicos Lidos: 0 / 0</div>
+  </div>
+
+  <div class="week-filters">
+    <button class="week-btn active" data-week="all">Todos os dias</button>
+    <button class="week-btn" data-week="1">Semana 1 (1-7)</button>
+    <button class="week-btn" data-week="2">Semana 2 (8-14)</button>
+    <button class="week-btn" data-week="3">Semana 3 (15-21)</button>
+    <button class="week-btn" data-week="4">Reta Final (22-30)</button>
+  </div>
+
+  <div class="days-container" id="daysContainer"></div>
+</div>
+
+<script>
+  (function() {
+    // MAPEAMENTO 100% CORRIGIDO E SEQUENCIAL
+    const cronogramaDados = [
+      {
+        dia: 1,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.1 Constituição: conceito, objeto, elementos e classificações.",
+              "1.2 Supremacia da Constituição e aplicabilidade das normas constitucionais.",
+              "1.3 Princípios fundamentais da República Federativa do Brasil."
+            ]
+          },
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "1.1 Estado, Governo e Administração Pública: conceitos, elementos e natureza.",
+              "1.2 Princípios básicos da Administração Pública (Expressos e Reconhecidos)."
+            ]
+          },
+          {
+            nome: "Português",
+            subtopicos: [
+              "1.1 Compreensão e interpretação de textos de gêneros variados.",
+              "1.2 Reconhecimento de tipos e gêneros textuais."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 2,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.4 Direitos e garantias fundamentais: direitos e deveres individuais e coletivos.",
+              "1.4.1 Proteção constitucional à vida, liberdade, igualdade, segurança e propriedade."
+            ]
+          },
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "2.1 Organização administrativa: administração direta e indireta.",
+              "2.2 Autarquias, fundações públicas, empresas públicas e sociedades de economia mista."
+            ]
+          },
+          {
+            nome: "Raciocínio Lógico",
+            subtopicos: [
+              "1.1 Estruturas lógicas e lógica de argumentação: analogias, deduções e conclusões.",
+              "1.2 Lógica sentencial (ou proposicional): proposições simples e compostas."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 3,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.4.2 Remédios Constitucionais: Habeas corpus, mandado de segurança individual e coletivo.",
+              "1.4.3 Mandado de injunção, habeas data e ação popular."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "1.1 Lei nº 7.394/1985: Do exercício da profissão de Técnico em Radiologia (Art. 1º ao 5º).",
+              "1.2 Regulamentação da jornada de trabalho e condições básicas."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "1.1 Lei Orgânica da Assistência Social (LOAS) - Lei nº 8.742/1993: Definições e Objetivos.",
+              "1.2 Princípios e diretrizes basilares da assistência social nacional."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 4,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.4.4 Direitos sociais na Constituição de 1988.",
+              "1.4.5 Nacionalidade: critérios de aquisição, perda e a condição do naturalizado."
+            ]
+          },
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "3.1 Atos administrativos: conceito, requisitos de validade (competência, finalidade, forma, motivo e objeto).",
+              "3.2 Atributos do ato administrativo: presunção de legitimidade, imperatividade, autoexecutoriedade."
+            ]
+          },
+          {
+            nome: "Transparência Pública",
+            subtopicos: [
+              "1.1 Lei de Acesso à Informação (LAI) - Lei nº 12.527/2011: Diretrizes e Transparência Ativa.",
+              "1.2 Procedimentos de acesso e restrições de informações (Sigilo)."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 5,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.4.6 Direitos políticos e partidos políticos: elegibilidade, inelegibilidade e perda de direitos."
+            ]
+          },
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "3.3 Classificação e espécies dos atos administrativos.",
+              "3.4 Extinção e desfazimento dos atos: anulação, revogação e cassação. Efeitos (Ex tunc / Ex nunc)."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "2.1 Política Nacional de Assistência Social (PNAS): Contexto histórico e formulação.",
+              "2.2 Funções da Assistência Social e a centralidade na família."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 6,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "3.5 Vinculação e Discricionariedade do Ato Administrativo.",
+              "3.6 Controle de mérito e controle de legalidade pelo Judiciário."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "2.1 Decreto nº 92.790/1986: Regulamentação do funcionamento dos Conselhos Nacional e Regionais.",
+              "2.2 Atribuições das diretorias e conselheiros efetivos."
+            ]
+          },
+          {
+            nome: "Proteção de Dados",
+            subtopicos: [
+              "1.1 Lei Geral de Proteção de Dados Pessoais (LGPD) - Lei nº 13.709/2018: Princípios e Fundamentos.",
+              "1.2 Tratamento de dados pessoais pelo Poder Público."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 7,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.5 Organização do Estado: Organização político-administrativa da República Federativa do Brasil.",
+              "1.5.1 Competências exclusivas, privativas, concorrentes e comuns da União, Estados e DF."
+            ]
+          },
+          {
+            nome: "Português",
+            subtopicos: [
+              "2.1 Domínio da estrutura morfossintática do período: Classes de palavras e flexões.",
+              "2.2 Emprego e funções do pronome relativo e das conjunções."
+            ]
+          },
+          {
+            nome: "Legislação Distrital",
+            subtopicos: [
+              "1.1 Lei Distrital nº 4.990/2012 (Regula o acesso a informações no âmbito do DF): Particularidades estruturais.",
+              "1.2 Prazos e recursos da transparência do Distrito Federal."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 8,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "4.1 Agentes públicos: espécies, investidura, provimento e vacância.",
+              "4.2 Direitos, deveres e regime de responsabilidade do servidor."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "3.1 Norma Operacional Básica do SUAS (NOB/SUAS): Objetivos, eixos estratégicos.",
+              "3.2 Níveis de complexidade do SUAS: Proteção Social Básica e Especial."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "3.1 Regimento Interno do CONTER: Competências institucionais normativas.",
+              "3.2 Relação de subordinação e fiscalização dos CRTRs."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 9,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.5.2 Administração Pública na CRFB/88: Disposições gerais (Art. 37 e 38).",
+              "1.5.3 Regras de acessibilidade aos cargos públicos, teto remuneratório e acumulação."
+            ]
+          },
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "5.1 Processo administrativo: Lei nº 9.784/1999. Direitos e deveres dos administrados.",
+              "5.2 Início, instrução, decisão e prazos processuais no âmbito federal."
+            ]
+          },
+          {
+            nome: "Português",
+            subtopicos: [
+              "3.1 Mecanismos de coesão textual: coesão referencial e sequencial.",
+              "3.2 Coerência textual e argumentação lógica do texto."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 10,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.5.4 Servidores Públicos Civis na Constituição (Art. 39 ao 41): Estabilidade, aposentadoria e regime especial."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "1.3 LOAS: Organização e Gestão do SUAS.",
+              "1.4 Benefício de Prestação Continuada (BPC) e os serviços de assistência social."
+            ]
+          },
+          {
+            nome: "Raciocínio Lógico",
+            subtopicos: [
+              "2.1 Conectivos lógicos: conjunção, disjunção, condicional e bicondicional.",
+              "2.2 Tabelas-verdade de proposições compostas."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 11,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "6.1 Licitações e Contratos Administrativos (Lei nº 14.133/2021): Âmbito de aplicação e objetivos.",
+              "6.2 Princípios específicos da nova lei de licitações."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "4.1 Sistema de resoluções normativas e resoluções vigentes do CONTER.",
+              "4.2 Processo ético-disciplinar profissional nos conselhos de radiologia."
+            ]
+          },
+          {
+            nome: "Raciocínio Lógico",
+            subtopicos: [
+              "3.1 Leis de De Morgan: Negação da conjunção e da disjunção.",
+              "3.2 Negação da condicional e equivalências lógicas notáveis."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 12,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "6.3 Lei nº 14.133/2021: Modalidades de licitação (Concorrência, Concurso, Leilão, Pregão e Diálogo Competitivo).",
+              "6.4 Critérios de julgamento nas licitações."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "4.1 Decreto Distrital nº 36.572/2015 (Regulamenta a estrutura da SEDES/DF).",
+              "4.2 Competências administrativas internas e coordenações setoriais."
+            ]
+          },
+          {
+            nome: "Transparência Pública",
+            subtopicos: [
+              "2.1 LAI Distrital e canais institucionais de ouvidoria do DF.",
+              "2.2 Classificação da informação quanto ao grau de sigilo (Reservada, Secreta, Ultrassecreta)."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 13,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "6.5 Lei nº 14.133/2021: Contratação direta (Dispensa e Inexigibilidade de licitação).",
+              "6.6 Formalização e publicidade dos contratos administrativos."
+            ]
+          },
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "2.1 Poder Executivo: Atribuições e responsabilidades do Presidente da República.",
+              "2.2 Crimes de responsabilidade e o rito de impeachment."
+            ]
+          },
+          {
+            nome: "Português",
+            subtopicos: [
+              "4.1 Domínio da ortografia oficial e regras vigentes de acentuação gráfica.",
+              "4.2 Emprego do sinal indicativo de crase."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 14,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "6.7 Lei nº 14.133/2021: Execução dos contratos, alteração unilateral e consensual.",
+              "6.8 Extinção dos contratos e sanções administrativas contratuais."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "2.3 PNAS: Vigilância Socioassistencial e Proteção Social.",
+              "2.4 O Sistema de Garantia de Direitos no âmbito da Assistência."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "1.3 Código de Ética dos Profissionais de Radiologia: Princípios e deveres fundamentais.",
+              "1.4 Direitos dos profissionais e proibições éticas."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 15,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "6.9 Lei nº 14.133/2021: Portal Nacional de Contratações Públicas (PNCP).",
+              "6.10 Procedimentos auxiliares das licitações (Credenciamento, Pré-qualificação, SRP)."
+            ]
+          },
+          {
+            nome: "Proteção de Dados",
+            subtopicos: [
+              "1.3 Direitos do titular dos dados pessoais segundo a LGPD.",
+              "1.4 Sanções administrativas e fiscalização pela ANPD."
+            ]
+          },
+          {
+            nome: "Raciocínio Lógico",
+            subtopicos: [
+              "4.1 Lógica de primeira ordem: Predicados e quantificadores (Todo, Algum, Nenhum).",
+              "4.2 Diagramas lógicos aplicados a problemas de conjuntos."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 16,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "7.1 Lei de Improbidade Administrativa (Lei nº 8.429/1992 com alterações).",
+              "7.2 Atos que importam em enriquecimento ilícito, prejuízo ao erário e atentado contra os princípios."
+            ]
+          },
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "3.1 Funções essenciais à Justiça: Ministério Público (Princípios, garantias e vedações).",
+              "3.2 Advocacia Pública, Defensoria Pública e Advocacia Privada."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "1.5 LOAS: Instâncias de deliberação (Conselho Nacional, Estaduais e do DF).",
+              "1.6 O financiamento da Assistência Social e os Fundos de Assistência."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 17,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "8.1 Poderes da Administração Pública: Vinculado, Discricionário, Hierárquico e Disciplinar.",
+              "8.2 Poder Regulamentar e Poder de Polícia (Conceito, atributos e limites)."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "2.3 Decreto nº 92.790/1986: Fiscalização e penalidades aplicadas por infrações.",
+              "2.4 Recursos administrativos das decisões dos Conselhos Regionais."
+            ]
+          },
+          {
+            nome: "Português",
+            subtopicos: [
+              "5.1 Sintaxe de concordância nominal e concordância verbal padrão.",
+              "5.2 Casos especiais de concordância com o sujeito composto e pronomes."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 18,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "8.3 Abuso de poder: Excesso de poder e Desvio de finalidade (Conceitos e distinções)."
+            ]
+          },
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.5.5 Intervenção Federal e Intervenção dos Estados nos Municípios: Pressupostos e decretação."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "3.3 NOB/SUAS: Gestão do Trabalho e o papel do trabalhador do SUAS.",
+              "3.4 Instâncias de pactuação: CIT e CIB."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 19,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "9.1 Responsabilidade civil do Estado: Evolução e Teoria do Risco Administrativo (Art. 37, § 6º da CRFB/88).",
+              "9.2 Responsabilidade objetiva e direito de regresso contra o agente público."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "3.3 Regimento Interno do CONTER: Taxas, anuidades e arrecadação fiscalizatória.",
+              "3.4 Inscrição profissional definitiva, provisória e secundária."
+            ]
+          },
+          {
+            nome: "Transparência Pública",
+            subtopicos: [
+              "1.3 Portal da Transparência e dados abertos: Definições e boas práticas."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 20,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "4.1 Do Poder Judiciário: Disposições gerais e órgãos competentes.",
+              "4.2 Supremo Tribunal Federal (STF) e Superior Tribunal de Justiça (STJ): Competências estruturais."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "4.3 Plano Distrital de Assistência Social: Metas e monitoramento no DF.",
+              "4.4 O papel do Centro de Referência de Assistência Social (CRAS) e do CREAS."
+            ]
+          },
+          {
+            nome: "Raciocínio Lógico",
+            subtopicos: [
+              "5.1 Contagem e probabilidade básica.",
+              "5.2 Resolução de problemas com princípios de contagem (Arranjo, Combinação e Permutação)."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 21,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "10.1 Serviços públicos: Conceito, classificação, princípios e formas de prestação.",
+              "10.2 Concessão, permissão e autorização de serviços públicos."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "4.3 Resoluções específicas sobre proteção radiológica e biossegurança do CONTER."
+            ]
+          },
+          {
+            nome: "Português",
+            subtopicos: [
+              "6.1 Sintaxe de regência nominal e verbal regular.",
+              "6.2 Emprego dos pronomes átonos de acordo com a regência."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 22,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "11.1 Bens públicos: Regime jurídico, classificação (uso comum, especial e dominicais).",
+              "11.2 Formas de aquisição e alienação de bens pela administração."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "1.7 LOAS atualizada pelas novas leis correlatas.",
+              "1.8 Benefícios eventuais municipais e distritais de assistência social."
+            ]
+          },
+          {
+            nome: "Proteção de Dados",
+            subtopicos: [
+              "1.5 Boas práticas de governança e segurança da informação segundo a LGPD."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 23,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "1.5.6 O Distrito Federal na Constituição Federal (Art. 32): Competências cumulativas legislativas.",
+              "1.5.7 Vedações à divisão em municípios e a autonomia financeira."
+            ]
+          },
+          {
+            nome: "Português",
+            subtopicos: [
+              "7.1 Emprego dos sinais de pontuação: vírgula, dois-pontos, travessão e aspas.",
+              "7.2 Relações de subordinação e coordenação entre orações."
+            ]
+          },
+          {
+            nome: "Raciocínio Lógico",
+            subtopicos: [
+              "1.3 Operações com conjuntos lógicos e diagramas complexos."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 24,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "12.1 Controle da administração pública: Controle administrativo, parlamentar e judicial.",
+              "12.2 O papel do Tribunal de Contas (União e DF) no controle externo."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "2.5 PNAS: O modelo do Sistema Único de Assistência Social e a descentralização."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "1.5 Infrações éticas no manuseio de equipamentos e condutas com pacientes."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 25,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "5.3 Processo Administrativo no Distrito Federal (Lei Distrital aplicável).",
+              "5.4 Sindicância e Processo Administrativo Disciplinar (PAD): Fases e garantias."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "5.1 Cadastro Único para Programas Sociais do Governo Federal (CadÚnico): Regras e finalidade."
+            ]
+          },
+          {
+            nome: "Português",
+            subtopicos: [
+              "8.1 Significação de palavras: sinônimos, antônimos, homônimos e parônimos.",
+              "8.2 Sentido denotativo e conotativo da linguagem."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 26,
+        materias: [
+          {
+            nome: "Direito Constitucional",
+            subtopicos: [
+              "5.1 Da Defesa do Estado e das Instituições Democráticas: Estado de Sítio e Estado de Defesa."
+            ]
+          },
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "13.1 Consórcios públicos e convênios administrativos (Lei nº 11.107/2005)."
+            ]
+          },
+          {
+            nome: "Transparência Pública",
+            subtopicos: [
+              "1.4 Classificação de dados pessoais sensíveis versus dados de interesse público."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 27,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "9.3 Causas excludentes e atenuantes da responsabilidade civil do Estado."
+            ]
+          },
+          {
+            nome: "Legislação CONTER",
+            subtopicos: [
+              "5.1 Regras de transição de tecnólogos e técnicos na legislação do CONTER."
+            ]
+          },
+          {
+            nome: "Raciocínio Lógico",
+            subtopicos: [
+              "6.1 Lógica de sequências e padrões numéricos, de figuras ou de palavras."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 28,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "7.3 Prescrição das sanções na Lei de Improbidade Administrativa."
+            ]
+          },
+          {
+            nome: "Legislação SEDES",
+            subtopicos: [
+              "1.9 LOAS e a articulação intersetorial com a Saúde e a Previdência."
+            ]
+          },
+          {
+            nome: "Proteção de Dados",
+            subtopicos: [
+              "1.6 Atribuições do Encarregado de Proteção de Dados (DPO) no órgão público."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 29,
+        materias: [
+          {
+            nome: "Direito Administrativo",
+            subtopicos: [
+              "11.3 Uso de bem público por particular: Autorização, permissão e concessão de uso."
+            ]
+          },
+          {
+            nome: "Português",
+            subtopicos: [
+              "9.1 Redação de correspondências oficiais (Manual de Redação da Presidência da República).",
+              "9.2 Padrão ofício: estrutura, concisão, clareza e formalidade."
+            ]
+          }
+        ]
+      },
+      {
+        dia: 30,
+        materias: [
+          {
+            nome: "Revisão Geral",
+            subtopicos: [
+              "1.1 Revisão por Questões: Direito Administrativo e Constitucional.",
+              "1.2 Revisão de Legislações Específicas: CONTER e SEDES/DF."
+            ]
+          },
+          {
+            nome: "Simulado",
+            subtopicos: [
+              "1.1 Realização de Simulado Completo de 30 dias com controle de tempo."
+            ]
+          }
+        ]
+      }
+    ];
+
+    function getTag(nomeMateria) {
+      const m = nomeMateria.toLowerCase();
+      if (m.includes("conter")) return "CONTER";
+      if (m.includes("sedes") || m.includes("distrital")) return "SEDES";
+      return "Ambos";
+    }
+
+    let state = {
+      checkedItems: JSON.parse(localStorage.getItem('studyCheckedSub') || '{}'),
+      notes: JSON.parse(localStorage.getItem('studyNotesSub') || '{}'),
+      xp: parseInt(localStorage.getItem('studyXPSub') || '0'),
+      activeWeek: 'all'
+    };
+
+    let totalSubtopicos = 0;
+    cronogramaDados.forEach(d => {
+      d.materias.forEach(m => {
+        totalSubtopicos += m.subtopicos.length;
+      });
+    });
+
+    function saveState() {
+      localStorage.setItem('studyCheckedSub', JSON.stringify(state.checkedItems));
+      localStorage.setItem('studyNotesSub', JSON.stringify(state.notes));
+      localStorage.setItem('studyXPSub', state.xp);
+    }
+
+    function updateUIStats() {
+      let checkedCount = 0;
+      cronogramaDados.forEach(d => {
+        d.materias.forEach((m, mIdx) => {
+          m.subtopicos.forEach((s, sIdx) => {
+            const key = `${d.dia}-${mIdx}-${sIdx}`;
+            if (state.checkedItems[key]) checkedCount++;
+          });
+        });
+      });
+
+      const percent = totalSubtopicos > 0 ? Math.round((checkedCount / totalSubtopicos) * 100) : 0;
+      document.getElementById('percentDisplay').textContent = percent + '%';
+      document.getElementById('progressFill').style.width = percent + '%';
+      document.getElementById('topicCounter').textContent = `Subtópicos Lidos: ${checkedCount} / ${totalSubtopicos}`;
+      
+      const level = Math.floor(state.xp / 100) + 1;
+      document.getElementById('levelDisplay').textContent = `Nível ${level}`;
+      document.getElementById('xpDisplay').textContent = `${state.xp} XP`;
+    }
+
+    function handleCheckboxChange(key, checked) {
+      if (checked) {
+        if (!state.checkedItems[key]) {
+          state.checkedItems[key] = true;
+          state.xp += 10;
+        }
+      } else {
+        if (state.checkedItems[key]) {
+          delete state.checkedItems[key];
+          state.xp = Math.max(0, state.xp - 10);
+        }
+      }
+      saveState();
+      updateUIStats();
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const conterDate = new Date('2026-08-16T09:00:00-03:00');
+      const sedesDate = new Date('2026-09-06T09:00:00-03:00');
+      
+      function getDaysUntil(targetDate) {
+        const diffTime = targetDate.getTime() - now.getTime();
+        return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      }
+
+      function getSerenePhrase(days) {
+        if (days < 0) return "A prova já passou. Confie no que plantou.";
+        if (days === 0) return "Hoje é o grande dia. Respire fundo!";
+        if (days <= 7) return "Reta final: revise com leveza e durma bem.";
+        if (days <= 14) return "Foco sereno: cada dia é um tijolo bem colocado.";
+        if (days <= 30) return "Um mês inteiro: constância supera a pressa.";
+        return "Jornada tranquila: você está no caminho certo.";
+      }
+
+      const conterDays = getDaysUntil(conterDate);
+      const sedesDays = getDaysUntil(sedesDate);
+
+      document.getElementById('conterDays').textContent = conterDays >= 0 ? conterDays : '--';
+      document.getElementById('sedesDays').textContent = sedesDays >= 0 ? sedesDays : '--';
+      document.getElementById('conterPhrase').textContent = getSerenePhrase(conterDays);
+      document.getElementById('sedesPhrase').textContent = getSerenePhrase(sedesDays);
+    }
+
+    function renderDays(filterWeek) {
+      const container = document.getElementById('daysContainer');
+      container.innerHTML = '';
+      
+      let filteredDays = cronogramaDados;
+      if (filterWeek === '1') filteredDays = cronogramaDados.slice(0, 7);
+      else if (filterWeek === '2') filteredDays = cronogramaDados.slice(7, 14);
+      else if (filterWeek === '3') filteredDays = cronogramaDados.slice(14, 21);
+      else if (filterWeek === '4') filteredDays = cronogramaDados.slice(21, 30);
+
+      filteredDays.forEach(function(day) {
+        const dayDiv = document.createElement('div');
+        dayDiv.className = 'day-accordion';
+        dayDiv.setAttribute('data-day', day.dia);
+
+        const headerHTML = `
+          <div class="day-header">
+            <div class="day-title">
+              <span class="day-number">${day.dia}</span>
+              <span>Dia ${day.dia}</span>
+            </div>
+            <span class="arrow-icon">▼</span>
+          </div>
+          <div class="day-content">
+            <div class="materia-list" id="materiaList-${day.dia}"></div>
+            <div style="padding: 0 1.8rem 1.2rem;">
+              <textarea class="note-textarea" data-day="${day.dia}" placeholder="Anotações do dia ${day.dia}..." rows="2" style="width:100%; border:1px solid #e2d4c0; border-radius:1rem; padding:0.7rem; font-family:inherit; background:#fefcf8; resize:vertical; font-size:0.85rem;"></textarea>
+            </div>
+          </div>
+        `;
+
+        dayDiv.innerHTML = headerHTML;
+        container.appendChild(dayDiv);
+
+        dayDiv.querySelector('.day-header').addEventListener('click', function(e) {
+          e.stopPropagation();
+          dayDiv.classList.toggle('open');
+        });
+
+        const materiaListContainer = dayDiv.querySelector('#materiaList-' + day.dia);
+        
+        day.materias.forEach(function(materia, mIdx) {
+          const tag = getTag(materia.nome);
+          let tagClass = 'tag-ambos';
+          if (tag === 'SEDES') tagClass = 'tag-sedes';
+          else if (tag === 'CONTER') tagClass = 'tag-conter';
+
+          const matWrapper = document.createElement('div');
+          matWrapper.className = 'materia-wrapper';
+
+          const pomKey = `${day.dia}-${mIdx}`;
+
+          let matHTML = `
+            <div class="materia-trigger">
+              <div class="materia-info">
+                <span class="tag ${tagClass}">[${tag}]</span>
+                <span class="materia-nome">${materia.nome}</span>
+              </div>
+              <div class="actions" style="pointer-events: auto;">
+                <div class="pomodoro-mini" data-pom-key="${pomKey}">
+                  <span class="timer-display">25:00</span>
+                  <button class="pomodoro-btn start-pom">▶</button>
+                  <button class="pomodoro-btn pause-pom" style="display:none;">⏸️</button>
+                  <button class="pomodoro-btn reset-pom">↺</button>
+                </div>
+                <span class="materia-arrow" style="font-size:0.9rem; margin-left:5px; transition: transform 0.2s;">▼</span>
+              </div>
+            </div>
+            <div class="materia-dropdown">
+              <div class="subtopicos-container"></div>
+            </div>
+          `;
+
+          matWrapper.innerHTML = matHTML;
+          materiaListContainer.appendChild(matWrapper);
+
+          matWrapper.querySelector('.materia-trigger').addEventListener('click', function(e) {
+            if (e.target.closest('.pomodoro-mini')) return;
+            e.stopPropagation();
+            matWrapper.classList.toggle('materia-open');
+          });
+
+          const subContainer = matWrapper.querySelector('.subtopicos-container');
+          materia.subtopicos.forEach((subTexto, sIdx) => {
+            const subKey = `${day.dia}-${mIdx}-${sIdx}`;
+            const checked = state.checkedItems[subKey] ? 'checked' : '';
+            
+            const subItemHTML = `
+              <div class="subtopico-item">
+                <span class="subtopico-texto">${subTexto}</span>
+                <input type="checkbox" class="checkbox-materia" data-key="${subKey}" ${checked}>
+              </div>
+            `;
+            subContainer.insertAdjacentHTML('beforeend', subItemHTML);
+          });
+        });
+
+        const textarea = dayDiv.querySelector('.note-textarea');
+        if (textarea) {
+          textarea.value = state.notes[day.dia] || '';
+          textarea.addEventListener('input', function(e) {
+            state.notes[day.dia] = e.target.value;
+            saveState();
+          });
+        }
+      });
+
+      document.querySelectorAll('.checkbox-materia').forEach(function(checkbox) {
+        checkbox.addEventListener('change', function(e) {
+          e.stopPropagation();
+          const key = this.getAttribute('data-key');
+          handleCheckboxChange(key, this.checked);
+        });
+      });
+
+      document.querySelectorAll('.pomodoro-mini').forEach(function(pomodoro) {
+        if (pomodoro.getAttribute('data-pom-initialized')) return;
+        pomodoro.setAttribute('data-pom-initialized', 'true');
+
+        const display = pomodoro.querySelector('.timer-display');
+        const startBtn = pomodoro.querySelector('.start-pom');
+        const pauseBtn = pomodoro.querySelector('.pause-pom');
+        const resetBtn = pomodoro.querySelector('.reset-pom');
+        
+        let seconds = 1500;
+        let timerInterval = null;
+
+        function updateDisplay() {
+          const mins = Math.floor(seconds / 60);
+          const secs = seconds % 60;
+          display.textContent = mins.toString().padStart(2, '0') + ':' + secs.toString().padStart(2, '0');
+        }
+
+        function stopTimer() {
+          if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        }
+
+        startBtn.addEventListener('click', function(e) {
+          e.stopPropagation(); stopTimer();
+          startBtn.style.display = 'none'; pauseBtn.style.display = 'inline-block';
+          timerInterval = setInterval(function() {
+            if (seconds > 0) { seconds--; updateDisplay(); } 
+            else {
+              stopTimer(); startBtn.style.display = 'inline-block'; pauseBtn.style.display = 'none';
+              alert('Pomodoro concluído!');
+            }
+          }, 1000);
+        });
+
+        pauseBtn.addEventListener('click', function(e) {
+          e.stopPropagation(); stopTimer();
+          pauseBtn.style.display = 'none'; startBtn.style.display = 'inline-block';
+        });
+
+        resetBtn.addEventListener('click', function(e) {
+          e.stopPropagation(); stopTimer(); seconds = 1500; updateDisplay();
+          startBtn.style.display = 'inline-block'; pauseBtn.style.display = 'none';
+        });
+      });
+    }
+
+    const weekButtons = document.querySelectorAll('.week-btn');
+    weekButtons.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        weekButtons.forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        const week = this.getAttribute('data-week');
+        state.activeWeek = week;
+        renderDays(week);
+      });
+    });
+
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+    renderDays('all');
+    updateUIStats();
+  })();
+</script>
+</body>
+</html>
